@@ -29,6 +29,8 @@ const TOOL_OPTIONS: AiToolTag[] = [
   'aistudio',
   'github',
   'supabase',
+  'googlevids',
+  'googleflow',
   'antigravity',
 ];
 

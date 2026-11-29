@@ -13,6 +13,8 @@ import {
   FlaskConical,
   GitBranch,
   Database,
+  Clapperboard,
+  Film,
   Rocket,
   Plus,
   Settings,
@@ -57,6 +59,8 @@ const TOOL_ICONS: Record<ToolId, React.ComponentType<{ className?: string }>> = 
   aistudio: FlaskConical,
   github: GitBranch,
   supabase: Database,
+  googlevids: Clapperboard,
+  googleflow: Film,
   antigravity: Rocket,
 };
 

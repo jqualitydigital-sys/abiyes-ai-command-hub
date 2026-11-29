@@ -89,6 +89,18 @@ const WEB_TOOLS = {
     url: 'https://supabase.com/dashboard',
     titlePatterns: ['Supabase'],
   },
+  googlevids: {
+    id: 'googlevids',
+    name: 'Google Vids',
+    url: 'https://docs.google.com/videos/',
+    titlePatterns: ['Google Vids', 'Vids'],
+  },
+  googleflow: {
+    id: 'googleflow',
+    name: 'Google Flow',
+    url: 'https://flow.google/',
+    titlePatterns: ['Flow', 'Google Flow'],
+  },
 };
 
 function getSettingsPath() {

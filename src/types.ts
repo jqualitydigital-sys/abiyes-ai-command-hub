@@ -13,7 +13,9 @@ export type WebToolId =
   | 'appsscript'
   | 'aistudio'
   | 'github'
-  | 'supabase';
+  | 'supabase'
+  | 'googlevids'
+  | 'googleflow';
 export type ToolId = 'knowledge-bank' | WebToolId | 'antigravity';
 export type AiToolTag = 'all' | WebToolId | 'antigravity';
 

@@ -244,6 +244,16 @@ export default function App() {
           handleSelectTool('supabase');
           return;
         }
+        if (keyLower === 'v') {
+          e.preventDefault();
+          handleSelectTool('googlevids');
+          return;
+        }
+        if (keyLower === 'f') {
+          e.preventDefault();
+          handleSelectTool('googleflow');
+          return;
+        }
         if (e.key === '0' && WORKSPACE_TOOLS[9]) {
           e.preventDefault();
           handleSelectTool(WORKSPACE_TOOLS[9].id);

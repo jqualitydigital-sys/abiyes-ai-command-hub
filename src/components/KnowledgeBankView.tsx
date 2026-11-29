@@ -82,6 +82,8 @@ const TOOL_FILTERS: AiToolTag[] = [
   'aistudio',
   'github',
   'supabase',
+  'googlevids',
+  'googleflow',
   'antigravity',
 ];
 
