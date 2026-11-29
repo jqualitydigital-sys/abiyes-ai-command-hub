@@ -15,6 +15,7 @@ import {
   Database,
   Clapperboard,
   Film,
+  Triangle,
   Rocket,
   Plus,
   Settings,
@@ -61,6 +62,7 @@ const TOOL_ICONS: Record<ToolId, React.ComponentType<{ className?: string }>> = 
   supabase: Database,
   googlevids: Clapperboard,
   googleflow: Film,
+  vercel: Triangle,
   antigravity: Rocket,
 };
 

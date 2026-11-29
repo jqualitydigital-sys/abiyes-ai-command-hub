@@ -31,6 +31,7 @@ const TOOL_OPTIONS: AiToolTag[] = [
   'supabase',
   'googlevids',
   'googleflow',
+  'vercel',
   'antigravity',
 ];
 

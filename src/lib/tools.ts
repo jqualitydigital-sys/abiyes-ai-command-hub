@@ -242,6 +242,21 @@ export const WORKSPACE_TOOLS: ToolMeta[] = [
     topBarColor: 'bg-pink-500',
   },
   {
+    id: 'vercel',
+    name: 'Vercel',
+    shortName: 'Vercel',
+    description: 'Cloud deployment, previews & hosting',
+    url: 'https://vercel.com/dashboard',
+    kind: 'web',
+    shortcut: 'Alt+E',
+    accentBg: 'bg-zinc-300/80 dark:bg-zinc-400/20',
+    accentText: 'text-zinc-900 dark:text-zinc-100',
+    accentBorder: 'border-zinc-400/80 dark:border-zinc-400/40',
+    dotColor: 'bg-zinc-800 dark:bg-zinc-200',
+    cardLightBg: 'bg-[#e8eaee] border-[#bfc5cf] hover:bg-[#f1f3f6] hover:border-zinc-600',
+    topBarColor: 'bg-zinc-800 dark:bg-zinc-200',
+  },
+  {
     id: 'antigravity',
     name: 'Antigravity',
     shortName: 'AGY',
@@ -272,6 +287,7 @@ export const WEB_TOOL_IDS: WebToolId[] = [
   'supabase',
   'googlevids',
   'googleflow',
+  'vercel',
 ];
 
 export function isWebTool(id: ToolId): id is WebToolId {
@@ -386,6 +402,13 @@ export const AI_TOOL_BADGES: Record<
     text: 'text-pink-900 dark:text-pink-200',
     border: 'border-pink-300 dark:border-pink-400/35',
     bar: 'bg-pink-500',
+  },
+  vercel: {
+    label: 'Vercel',
+    bg: 'bg-zinc-300/80 dark:bg-zinc-400/20',
+    text: 'text-zinc-900 dark:text-zinc-100',
+    border: 'border-zinc-400/80 dark:border-zinc-400/35',
+    bar: 'bg-zinc-800 dark:bg-zinc-200',
   },
   antigravity: {
     label: 'Antigravity',

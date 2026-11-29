@@ -15,7 +15,8 @@ export type WebToolId =
   | 'github'
   | 'supabase'
   | 'googlevids'
-  | 'googleflow';
+  | 'googleflow'
+  | 'vercel';
 export type ToolId = 'knowledge-bank' | WebToolId | 'antigravity';
 export type AiToolTag = 'all' | WebToolId | 'antigravity';
 

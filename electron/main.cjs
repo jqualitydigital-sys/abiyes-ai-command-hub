@@ -101,6 +101,12 @@ const WEB_TOOLS = {
     url: 'https://flow.google/',
     titlePatterns: ['Flow', 'Google Flow'],
   },
+  vercel: {
+    id: 'vercel',
+    name: 'Vercel',
+    url: 'https://vercel.com/dashboard',
+    titlePatterns: ['Vercel'],
+  },
 };
 
 function getSettingsPath() {
