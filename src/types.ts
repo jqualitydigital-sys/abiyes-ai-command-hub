@@ -1,7 +1,16 @@
 export type ThemeMode = 'light' | 'dark';
 export type DockMode = 'full' | 'dock-right' | 'dock-left';
 export type BrowserLaunchMode = 'app' | 'tab';
-export type WebToolId = 'chatgpt' | 'claude' | 'gemini' | 'notebooklm' | 'canva' | 'youtube';
+export type WebToolId =
+  | 'chatgpt'
+  | 'claude'
+  | 'gemini'
+  | 'perplexity'
+  | 'copilot'
+  | 'notebooklm'
+  | 'canva'
+  | 'youtube'
+  | 'appsscript';
 export type ToolId = 'knowledge-bank' | WebToolId | 'antigravity';
 export type AiToolTag = 'all' | WebToolId | 'antigravity';
 

@@ -13,7 +13,19 @@ interface PromptEditorFormProps {
   onCancel: () => void;
 }
 
-const TOOL_OPTIONS: AiToolTag[] = ['all', 'chatgpt', 'claude', 'gemini', 'notebooklm', 'canva', 'youtube', 'antigravity'];
+const TOOL_OPTIONS: AiToolTag[] = [
+  'all',
+  'chatgpt',
+  'claude',
+  'gemini',
+  'perplexity',
+  'copilot',
+  'notebooklm',
+  'canva',
+  'youtube',
+  'appsscript',
+  'antigravity',
+];
 
 export const PromptEditorForm: React.FC<PromptEditorFormProps> = ({
   initialPrompt,

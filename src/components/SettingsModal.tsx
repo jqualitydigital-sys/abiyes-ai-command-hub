@@ -152,8 +152,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </div>
             <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#0b0d12] border border-slate-200 dark:border-slate-800 space-y-3">
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                ChatGPT, Claude, Gemini, NotebookLM, Canva, and YouTube open directly in your real
-                Google Chrome profile so all logins stay active with zero Google security warnings.
+                ChatGPT, Claude, Gemini, Perplexity, Copilot, NotebookLM, Canva, YouTube, and
+                Google Apps Script open directly in your real Google Chrome profile so all logins
+                stay active with zero Google security warnings.
               </p>
 
               <div className="grid grid-cols-2 gap-2">
@@ -292,10 +293,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 ['Alt+2', 'Launch / Focus ChatGPT'],
                 ['Alt+3', 'Launch / Focus Claude'],
                 ['Alt+4', 'Launch / Focus Gemini'],
-                ['Alt+5', 'Launch / Focus NotebookLM'],
-                ['Alt+6', 'Launch / Focus Canva'],
-                ['Alt+7', 'Launch / Focus YouTube'],
-                ['Alt+8', 'Focus / Launch Antigravity'],
+                ['Alt+5', 'Launch / Focus Perplexity'],
+                ['Alt+6', 'Launch / Focus Copilot'],
+                ['Alt+7', 'Launch / Focus NotebookLM'],
+                ['Alt+8', 'Launch / Focus Canva'],
+                ['Alt+9', 'Launch / Focus YouTube'],
+                ['Alt+0', 'Launch / Focus Apps Script'],
+                ['Alt+A', 'Focus / Launch Antigravity'],
               ].map(([keys, desc]) => (
                 <div key={keys} className="flex items-center justify-between gap-2 py-0.5">
                   <span className="text-slate-600 dark:text-slate-400">{desc}</span>

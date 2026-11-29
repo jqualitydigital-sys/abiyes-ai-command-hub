@@ -35,6 +35,18 @@ const WEB_TOOLS = {
     url: 'https://gemini.google.com/app',
     titlePatterns: ['Gemini', 'Google Gemini'],
   },
+  perplexity: {
+    id: 'perplexity',
+    name: 'Perplexity',
+    url: 'https://www.perplexity.ai/',
+    titlePatterns: ['Perplexity'],
+  },
+  copilot: {
+    id: 'copilot',
+    name: 'Copilot',
+    url: 'https://copilot.microsoft.com/',
+    titlePatterns: ['Copilot', 'Microsoft Copilot'],
+  },
   notebooklm: {
     id: 'notebooklm',
     name: 'NotebookLM',
@@ -52,6 +64,12 @@ const WEB_TOOLS = {
     name: 'YouTube',
     url: 'https://www.youtube.com/',
     titlePatterns: ['YouTube'],
+  },
+  appsscript: {
+    id: 'appsscript',
+    name: 'Apps Script',
+    url: 'https://script.google.com/',
+    titlePatterns: ['Apps Script'],
   },
 };
 

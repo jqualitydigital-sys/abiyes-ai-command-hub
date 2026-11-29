@@ -206,12 +206,23 @@ export default function App() {
     [showToast]
   );
 
-  // Keyboard shortcuts inside app (Alt+1..6, Ctrl+D)
+  // Keyboard shortcuts inside app (Alt+1..9, Alt+0, Alt+A, Ctrl+D)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.altKey && !e.ctrlKey && !e.metaKey) {
+        const keyLower = e.key.toLowerCase();
+        if (keyLower === 'a') {
+          e.preventDefault();
+          handleSelectTool('antigravity');
+          return;
+        }
+        if (e.key === '0' && WORKSPACE_TOOLS[9]) {
+          e.preventDefault();
+          handleSelectTool(WORKSPACE_TOOLS[9].id);
+          return;
+        }
         const idx = Number(e.key) - 1;
-        if (idx >= 0 && idx < WORKSPACE_TOOLS.length) {
+        if (idx >= 0 && idx < 9 && WORKSPACE_TOOLS[idx]) {
           e.preventDefault();
           handleSelectTool(WORKSPACE_TOOLS[idx].id);
         }

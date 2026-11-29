@@ -4,9 +4,12 @@ import {
   Bot,
   BrainCircuit,
   Sparkles,
+  Compass,
+  Cpu,
   BookOpen,
   Palette,
   Youtube,
+  FileCode2,
   Rocket,
   Plus,
   Settings,
@@ -39,9 +42,12 @@ const TOOL_ICONS: Record<ToolId, React.ComponentType<{ className?: string }>> = 
   chatgpt: Bot,
   claude: BrainCircuit,
   gemini: Sparkles,
+  perplexity: Compass,
+  copilot: Cpu,
   notebooklm: BookOpen,
   canva: Palette,
   youtube: Youtube,
+  appsscript: FileCode2,
   antigravity: Rocket,
 };
 
@@ -87,7 +93,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
           return (
             <React.Fragment key={tool.id}>
               {idx === 1 && <div className="w-7 h-px bg-slate-200 dark:bg-slate-800 my-1" />}
-              {idx === 7 && <div className="w-7 h-px bg-slate-200 dark:bg-slate-800 my-1" />}
+              {tool.kind === 'desktop' && (
+                <div className="w-7 h-px bg-slate-200 dark:bg-slate-800 my-1" />
+              )}
               <button
                 type="button"
                 onClick={() => onSelectTool(tool.id)}
