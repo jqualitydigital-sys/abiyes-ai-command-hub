@@ -77,6 +77,18 @@ const WEB_TOOLS = {
     url: 'https://aistudio.google.com/',
     titlePatterns: ['AI Studio', 'Google AI Studio'],
   },
+  github: {
+    id: 'github',
+    name: 'GitHub',
+    url: 'https://github.com/',
+    titlePatterns: ['GitHub'],
+  },
+  supabase: {
+    id: 'supabase',
+    name: 'Supabase',
+    url: 'https://supabase.com/dashboard',
+    titlePatterns: ['Supabase'],
+  },
 };
 
 function getSettingsPath() {

@@ -4,8 +4,11 @@ import { supabase } from './lib/supabase';
 import { WORKSPACE_TOOLS } from './lib/tools';
 import { copyTextToClipboard, extractVariables } from './lib/templates';
 import {
+  createFolder,
   createPrompt,
+  deleteFolder,
   deletePrompt,
+  fetchFolders,
   fetchPrompts,
   recordPromptUse,
   restorePromptVersion,
@@ -15,6 +18,8 @@ import {
 import type {
   AiToolTag,
   DockMode,
+  FolderColor,
+  KbFolder,
   KbPrompt,
   KbPromptInput,
   KbPromptVersion,
@@ -27,6 +32,7 @@ import { PromptEditorForm } from './components/PromptEditorForm';
 import { TemplateFillPanel } from './components/TemplateFillPanel';
 import { VersionHistoryPanel } from './components/VersionHistoryPanel';
 import { SettingsModal } from './components/SettingsModal';
+import { ScratchpadDrawer } from './components/ScratchpadDrawer';
 
 function getInitialTheme(): ThemeMode {
   try {
@@ -41,9 +47,12 @@ export default function App() {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [dockMode, setDockMode] = useState<DockMode>('full');
   const [alwaysOnTop, setAlwaysOnTop] = useState(false);
+  const [scratchpadOpen, setScratchpadOpen] = useState(false);
 
   const [user, setUser] = useState<User | null>(null);
   const [prompts, setPrompts] = useState<KbPrompt[]>([]);
+  const [folders, setFolders] = useState<KbFolder[]>([]);
+  const [selectedFolder, setSelectedFolder] = useState<'ALL' | 'UNFILED' | number>('ALL');
   const [loadingPrompts, setLoadingPrompts] = useState(false);
   const [lastLaunchedTool, setLastLaunchedTool] = useState<ToolId | null>(null);
 
@@ -52,6 +61,7 @@ export default function App() {
     prompt: KbPrompt | null;
     defaultText?: string;
     defaultTool?: AiToolTag;
+    defaultFolderId?: number | null;
   }>({ open: false, prompt: null });
   const [templateModalPrompt, setTemplateModalPrompt] = useState<KbPrompt | null>(null);
   const [historyModalPrompt, setHistoryModalPrompt] = useState<KbPrompt | null>(null);
@@ -131,25 +141,27 @@ export default function App() {
     return () => subscription.unsubscribe();
   }, []);
 
-  const loadAllPrompts = useCallback(async () => {
+  const loadWorkspaceData = useCallback(async () => {
     if (!user) {
       setPrompts([]);
+      setFolders([]);
       return;
     }
     setLoadingPrompts(true);
     try {
-      const rows = await fetchPrompts();
-      setPrompts(rows);
+      const [promptRows, folderRows] = await Promise.all([fetchPrompts(), fetchFolders()]);
+      setPrompts(promptRows);
+      setFolders(folderRows);
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Failed to load prompts.');
+      showToast(err instanceof Error ? err.message : 'Failed to load Knowledge Bank.');
     } finally {
       setLoadingPrompts(false);
     }
   }, [user, showToast]);
 
   useEffect(() => {
-    loadAllPrompts();
-  }, [loadAllPrompts]);
+    loadWorkspaceData();
+  }, [loadWorkspaceData]);
 
   // Global Quick-Capture (Ctrl+Shift+K) listener
   useEffect(() => {
@@ -164,12 +176,13 @@ export default function App() {
         prompt: null,
         defaultText: payload.promptText || '',
         defaultTool,
+        defaultFolderId: typeof selectedFolder === 'number' ? selectedFolder : null,
       });
       showToast('Quick Capture ready — edit & save to Knowledge Bank');
     });
-  }, [lastLaunchedTool, showToast]);
+  }, [lastLaunchedTool, selectedFolder, showToast]);
 
-  // Launch or focus any of the 5 AI tools in real Google Chrome or native Antigravity
+  // Launch or focus any workspace tool in real Google Chrome or native Antigravity
   const handleSelectTool = useCallback(
     async (id: ToolId) => {
       if (id === 'knowledge-bank') {
@@ -206,7 +219,7 @@ export default function App() {
     [showToast]
   );
 
-  // Keyboard shortcuts inside app (Alt+1..9, Alt+0, Alt+A, Ctrl+D)
+  // Keyboard shortcuts inside app (Alt+1..9, Alt+0, Alt+G/H/S/A, Ctrl+D, Ctrl+J)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.altKey && !e.ctrlKey && !e.metaKey) {
@@ -219,6 +232,16 @@ export default function App() {
         if (keyLower === 'g') {
           e.preventDefault();
           handleSelectTool('aistudio');
+          return;
+        }
+        if (keyLower === 'h') {
+          e.preventDefault();
+          handleSelectTool('github');
+          return;
+        }
+        if (keyLower === 's') {
+          e.preventDefault();
+          handleSelectTool('supabase');
           return;
         }
         if (e.key === '0' && WORKSPACE_TOOLS[9]) {
@@ -236,11 +259,40 @@ export default function App() {
           e.preventDefault();
           handleToggleDock();
         }
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'j') {
+        e.preventDefault();
+        setScratchpadOpen((v) => !v);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [handleSelectTool, handleToggleDock, isElectron]);
+
+  // Project Folders CRUD
+  const handleCreateFolder = async (name: string, color: FolderColor) => {
+    try {
+      const created = await createFolder(name, color);
+      setFolders((prev) => [...prev, created].sort((a, b) => a.name.localeCompare(b.name)));
+      setSelectedFolder(created.id);
+      showToast(`Created folder "${created.name}"!`);
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Could not create folder.');
+    }
+  };
+
+  const handleDeleteFolder = async (folder: KbFolder) => {
+    const ok = window.confirm(
+      `Delete folder "${folder.name}"? Prompts inside it will NOT be deleted — they will move to Unfiled.`
+    );
+    if (!ok) return;
+    await deleteFolder(folder.id);
+    setFolders((prev) => prev.filter((f) => f.id !== folder.id));
+    setPrompts((prev) =>
+      prev.map((p) => (p.folder_id === folder.id ? { ...p, folder_id: null } : p))
+    );
+    if (selectedFolder === folder.id) setSelectedFolder('ALL');
+    showToast(`Deleted folder "${folder.name}".`);
+  };
 
   // Knowledge Bank CRUD handlers
   const handleSaveNewPrompt = async (input: KbPromptInput) => {
@@ -307,7 +359,25 @@ export default function App() {
   const handleQuickAddTrigger = () => {
     const defaultTool: AiToolTag =
       lastLaunchedTool && lastLaunchedTool !== 'knowledge-bank' ? lastLaunchedTool : 'all';
-    setEditorModal({ open: true, prompt: null, defaultTool, defaultText: '' });
+    setEditorModal({
+      open: true,
+      prompt: null,
+      defaultTool,
+      defaultText: '',
+      defaultFolderId: typeof selectedFolder === 'number' ? selectedFolder : null,
+    });
+  };
+
+  const handlePromoteScratchpad = (draftText: string) => {
+    const defaultTool: AiToolTag =
+      lastLaunchedTool && lastLaunchedTool !== 'knowledge-bank' ? lastLaunchedTool : 'all';
+    setEditorModal({
+      open: true,
+      prompt: null,
+      defaultTool,
+      defaultText: draftText,
+      defaultFolderId: typeof selectedFolder === 'number' ? selectedFolder : null,
+    });
   };
 
   return (
@@ -318,10 +388,12 @@ export default function App() {
         theme={theme}
         dockMode={dockMode}
         alwaysOnTop={alwaysOnTop}
+        scratchpadOpen={scratchpadOpen}
         isElectron={isElectron}
         onToggleTheme={handleToggleTheme}
         onToggleDock={handleToggleDock}
         onTogglePin={handleTogglePin}
+        onToggleScratchpad={() => setScratchpadOpen((v) => !v)}
         onSelectTool={handleSelectTool}
         onQuickAdd={handleQuickAddTrigger}
         onOpenSettings={() => setSettingsOpen(true)}
@@ -332,14 +404,21 @@ export default function App() {
       <KnowledgeBankView
         user={user}
         prompts={prompts}
+        folders={folders}
+        selectedFolder={selectedFolder}
         loading={loadingPrompts}
         theme={theme}
         dockMode={dockMode}
+        scratchpadOpen={scratchpadOpen}
         isElectron={isElectron}
         lastLaunchedTool={lastLaunchedTool}
+        onSelectFolder={setSelectedFolder}
+        onCreateFolder={handleCreateFolder}
+        onDeleteFolder={handleDeleteFolder}
         onToggleTheme={handleToggleTheme}
         onToggleDock={handleToggleDock}
-        onRefresh={loadAllPrompts}
+        onToggleScratchpad={() => setScratchpadOpen((v) => !v)}
+        onRefresh={loadWorkspaceData}
         onCreateNew={handleQuickAddTrigger}
         onEdit={(prompt) => setEditorModal({ open: true, prompt })}
         onDelete={handleDeletePrompt}
@@ -349,12 +428,25 @@ export default function App() {
         onSelectWorkspaceTool={handleSelectTool}
       />
 
+      {/* Collapsible Cloud-Synced Quick Scratchpad */}
+      {scratchpadOpen && (
+        <ScratchpadDrawer
+          user={user}
+          compact={dockMode !== 'full'}
+          onPromoteToPrompt={handlePromoteScratchpad}
+          onNotify={showToast}
+          onClose={() => setScratchpadOpen(false)}
+        />
+      )}
+
       {/* Prompt Create/Edit Modal */}
       {editorModal.open && (
         <div className="fixed inset-0 z-50 bg-slate-900/50 dark:bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="w-full max-w-2xl max-h-[90vh] rounded-2xl bg-[#eef2f7] dark:bg-[#262e40] border border-[#c5d0e0] dark:border-[#3a4661] shadow-2xl p-5 flex flex-col">
             <PromptEditorForm
               initialPrompt={editorModal.prompt}
+              folders={folders}
+              defaultFolderId={editorModal.defaultFolderId}
               defaultAiTool={editorModal.defaultTool}
               defaultPromptText={editorModal.defaultText}
               compact={dockMode !== 'full'}

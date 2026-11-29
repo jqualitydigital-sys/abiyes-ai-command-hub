@@ -11,13 +11,41 @@ export type WebToolId =
   | 'canva'
   | 'youtube'
   | 'appsscript'
-  | 'aistudio';
+  | 'aistudio'
+  | 'github'
+  | 'supabase';
 export type ToolId = 'knowledge-bank' | WebToolId | 'antigravity';
 export type AiToolTag = 'all' | WebToolId | 'antigravity';
+
+export type FolderColor =
+  | 'indigo'
+  | 'emerald'
+  | 'amber'
+  | 'rose'
+  | 'sky'
+  | 'violet'
+  | 'teal'
+  | 'orange';
+
+export interface KbFolder {
+  id: number;
+  user_id: string;
+  name: string;
+  color: FolderColor;
+  created_at: string;
+}
+
+export interface KbScratchpad {
+  id: number;
+  user_id: string;
+  content: string;
+  updated_at: string;
+}
 
 export interface KbPrompt {
   id: number;
   user_id: string;
+  folder_id: number | null;
   title: string;
   prompt_text: string;
   ai_tool: AiToolTag;
@@ -32,6 +60,7 @@ export interface KbPrompt {
 }
 
 export interface KbPromptInput {
+  folder_id?: number | null;
   title: string;
   prompt_text: string;
   ai_tool: AiToolTag;

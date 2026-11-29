@@ -1,5 +1,12 @@
 import { supabase } from './supabase';
-import type { KbPrompt, KbPromptInput, KbPromptVersion } from '../types';
+import type {
+  FolderColor,
+  KbFolder,
+  KbPrompt,
+  KbPromptInput,
+  KbPromptVersion,
+  KbScratchpad,
+} from '../types';
 
 export async function fetchPrompts(): Promise<KbPrompt[]> {
   const { data, error } = await supabase
@@ -18,6 +25,7 @@ export async function createPrompt(input: KbPromptInput): Promise<KbPrompt> {
 
   const payload = {
     user_id: userRes.user.id,
+    folder_id: input.folder_id ?? null,
     title: input.title.trim(),
     prompt_text: input.prompt_text.trim(),
     ai_tool: input.ai_tool,
@@ -36,7 +44,6 @@ export async function createPrompt(input: KbPromptInput): Promise<KbPrompt> {
   if (error) throw error;
   const created = data as KbPrompt;
 
-  // Record initial v1 snapshot
   await supabase.from('kb_prompt_versions').insert({
     prompt_id: created.id,
     user_id: userRes.user.id,
@@ -66,6 +73,7 @@ export async function updatePrompt(
   const { data, error } = await supabase
     .from('kb_prompts')
     .update({
+      folder_id: input.folder_id !== undefined ? input.folder_id : previous.folder_id,
       title: nextTitle,
       prompt_text: nextPromptText,
       ai_tool: input.ai_tool,
@@ -160,6 +168,7 @@ export async function restorePromptVersion(
   return updatePrompt(
     prompt.id,
     {
+      folder_id: prompt.folder_id,
       title: version.title,
       prompt_text: version.prompt_text,
       ai_tool: prompt.ai_tool,
@@ -171,4 +180,71 @@ export async function restorePromptVersion(
     prompt,
     `Restored from v${version.version_number}`
   );
+}
+
+// --- Project Folders ---
+
+export async function fetchFolders(): Promise<KbFolder[]> {
+  const { data, error } = await supabase
+    .from('kb_folders')
+    .select('*')
+    .order('name', { ascending: true });
+
+  if (error) throw error;
+  return (data ?? []) as KbFolder[];
+}
+
+export async function createFolder(name: string, color: FolderColor): Promise<KbFolder> {
+  const { data: userRes, error: userErr } = await supabase.auth.getUser();
+  if (userErr || !userRes.user) throw new Error('Please sign in to create folders.');
+
+  const { data, error } = await supabase
+    .from('kb_folders')
+    .insert({
+      user_id: userRes.user.id,
+      name: name.trim(),
+      color,
+    })
+    .select('*')
+    .single();
+
+  if (error) throw error;
+  return data as KbFolder;
+}
+
+export async function deleteFolder(id: number): Promise<void> {
+  const { error } = await supabase.from('kb_folders').delete().eq('id', id);
+  if (error) throw error;
+}
+
+// --- Cloud-Synced Quick Scratchpad ---
+
+export async function fetchScratchpad(): Promise<KbScratchpad | null> {
+  const { data, error } = await supabase
+    .from('kb_scratchpads')
+    .select('*')
+    .maybeSingle();
+
+  if (error) throw error;
+  return (data as KbScratchpad | null) ?? null;
+}
+
+export async function saveScratchpad(content: string): Promise<KbScratchpad> {
+  const { data: userRes, error: userErr } = await supabase.auth.getUser();
+  if (userErr || !userRes.user) throw new Error('Please sign in to sync scratchpad.');
+
+  const { data, error } = await supabase
+    .from('kb_scratchpads')
+    .upsert(
+      {
+        user_id: userRes.user.id,
+        content,
+      },
+      { onConflict: 'user_id' }
+    )
+    .select('*')
+    .single();
+
+  if (error) throw error;
+  return data as KbScratchpad;
 }

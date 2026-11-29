@@ -4,6 +4,8 @@ import {
   Copy,
   Download,
   Edit3,
+  Folder,
+  FolderPlus,
   History,
   Lightbulb,
   Plus,
@@ -18,27 +20,44 @@ import {
   Moon,
   PanelRight,
   Maximize2,
+  NotebookPen,
+  X,
 } from 'lucide-react';
 import type { User } from '@supabase/supabase-js';
-import { AI_TOOL_BADGES, WORKSPACE_TOOLS } from '../lib/tools';
+import { AI_TOOL_BADGES, FOLDER_COLORS, WORKSPACE_TOOLS } from '../lib/tools';
 import {
   exportPromptsAsJson,
   exportPromptsAsMarkdown,
   extractVariables,
 } from '../lib/templates';
-import type { AiToolTag, DockMode, KbPrompt, ThemeMode, ToolId } from '../types';
+import type {
+  AiToolTag,
+  DockMode,
+  FolderColor,
+  KbFolder,
+  KbPrompt,
+  ThemeMode,
+  ToolId,
+} from '../types';
 import { AuthCard } from './AuthCard';
 
 interface KnowledgeBankViewProps {
   user: User | null;
   prompts: KbPrompt[];
+  folders: KbFolder[];
+  selectedFolder: 'ALL' | 'UNFILED' | number;
   loading: boolean;
   theme: ThemeMode;
   dockMode: DockMode;
+  scratchpadOpen: boolean;
   isElectron: boolean;
   lastLaunchedTool: ToolId | null;
+  onSelectFolder: (folder: 'ALL' | 'UNFILED' | number) => void;
+  onCreateFolder: (name: string, color: FolderColor) => Promise<void>;
+  onDeleteFolder: (folder: KbFolder) => Promise<void>;
   onToggleTheme: () => void;
   onToggleDock: () => void;
+  onToggleScratchpad: () => void;
   onRefresh: () => void;
   onCreateNew: () => void;
   onEdit: (prompt: KbPrompt) => void;
@@ -61,19 +80,39 @@ const TOOL_FILTERS: AiToolTag[] = [
   'youtube',
   'appsscript',
   'aistudio',
+  'github',
+  'supabase',
   'antigravity',
+];
+
+const FOLDER_COLOR_OPTIONS: FolderColor[] = [
+  'indigo',
+  'emerald',
+  'amber',
+  'rose',
+  'sky',
+  'violet',
+  'teal',
+  'orange',
 ];
 
 export const KnowledgeBankView: React.FC<KnowledgeBankViewProps> = ({
   user,
   prompts,
+  folders,
+  selectedFolder,
   loading,
   theme,
   dockMode,
+  scratchpadOpen,
   isElectron,
   lastLaunchedTool,
+  onSelectFolder,
+  onCreateFolder,
+  onDeleteFolder,
   onToggleTheme,
   onToggleDock,
+  onToggleScratchpad,
   onRefresh,
   onCreateNew,
   onEdit,
@@ -90,7 +129,32 @@ export const KnowledgeBankView: React.FC<KnowledgeBankViewProps> = ({
   const [sortBy, setSortBy] = useState<'recent' | 'most-used' | 'alpha'>('recent');
   const [exportOpen, setExportOpen] = useState(false);
 
+  // Inline New Folder form state
+  const [addingFolder, setAddingFolder] = useState(false);
+  const [newFolderName, setNewFolderName] = useState('');
+  const [newFolderColor, setNewFolderColor] = useState<FolderColor>('indigo');
+  const [creatingFolder, setCreatingFolder] = useState(false);
+
   const isDocked = dockMode !== 'full';
+
+  const folderMap = useMemo(() => {
+    const map = new Map<number, KbFolder>();
+    folders.forEach((f) => map.set(f.id, f));
+    return map;
+  }, [folders]);
+
+  const folderCounts = useMemo(() => {
+    const counts = new Map<number, number>();
+    let unfiled = 0;
+    for (const p of prompts) {
+      if (p.folder_id === null) {
+        unfiled += 1;
+      } else {
+        counts.set(p.folder_id, (counts.get(p.folder_id) ?? 0) + 1);
+      }
+    }
+    return { counts, unfiled };
+  }, [prompts]);
 
   const categories = useMemo(() => {
     const set = new Set<string>();
@@ -103,6 +167,8 @@ export const KnowledgeBankView: React.FC<KnowledgeBankViewProps> = ({
   const filteredPrompts = useMemo(() => {
     const q = search.trim().toLowerCase();
     const list = prompts.filter((p) => {
+      if (selectedFolder === 'UNFILED' && p.folder_id !== null) return false;
+      if (typeof selectedFolder === 'number' && p.folder_id !== selectedFolder) return false;
       if (toolFilter !== 'all' && p.ai_tool !== toolFilter && p.ai_tool !== 'all') return false;
       if (categoryFilter !== 'ALL' && p.category !== categoryFilter) return false;
       if (favoritesOnly && !p.is_favorite) return false;
@@ -127,7 +193,7 @@ export const KnowledgeBankView: React.FC<KnowledgeBankViewProps> = ({
       if (a.is_favorite !== b.is_favorite) return a.is_favorite ? -1 : 1;
       return b.updated_at.localeCompare(a.updated_at);
     });
-  }, [prompts, search, toolFilter, categoryFilter, favoritesOnly, sortBy]);
+  }, [prompts, selectedFolder, search, toolFilter, categoryFilter, favoritesOnly, sortBy]);
 
   const stats = useMemo(() => {
     const totalUses = prompts.reduce((acc, p) => acc + p.use_count, 0);
@@ -135,6 +201,19 @@ export const KnowledgeBankView: React.FC<KnowledgeBankViewProps> = ({
     const templatesCount = prompts.filter((p) => extractVariables(p.prompt_text).length > 0).length;
     return { total: prompts.length, favCount, totalUses, templatesCount };
   }, [prompts]);
+
+  const handleSubmitFolder = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newFolderName.trim()) return;
+    setCreatingFolder(true);
+    try {
+      await onCreateFolder(newFolderName.trim(), newFolderColor);
+      setNewFolderName('');
+      setAddingFolder(false);
+    } finally {
+      setCreatingFolder(false);
+    }
+  };
 
   const launchableTools = WORKSPACE_TOOLS.filter((t) => t.id !== 'knowledge-bank');
 
@@ -165,14 +244,28 @@ export const KnowledgeBankView: React.FC<KnowledgeBankViewProps> = ({
               </h1>
               {!isDocked && (
                 <p className="text-xs text-slate-200/85">
-                  Launch your daily AI tools in Google Chrome &amp; sync your Prompt Knowledge Bank
-                  with Supabase.
+                  Launch your daily AI &amp; builder tools in Chrome &amp; organize your Knowledge
+                  Bank in Supabase.
                 </p>
               )}
             </div>
           </div>
 
           <div className="flex items-center gap-1.5 flex-wrap">
+            <button
+              type="button"
+              onClick={onToggleScratchpad}
+              title="Toggle Quick Scratchpad (Ctrl+J)"
+              className={`px-2.5 py-2 rounded-xl border text-xs font-medium flex items-center gap-1.5 transition cursor-pointer ${
+                scratchpadOpen
+                  ? 'bg-amber-400 text-slate-950 border-amber-300 shadow-xs font-semibold'
+                  : 'bg-white/12 hover:bg-white/20 text-white border-white/20'
+              }`}
+            >
+              <NotebookPen className="h-3.5 w-3.5" />
+              {!isDocked && 'Scratchpad'}
+            </button>
+
             {isElectron && (
               <button
                 type="button"
@@ -285,11 +378,11 @@ export const KnowledgeBankView: React.FC<KnowledgeBankViewProps> = ({
           </div>
         </div>
 
-        {/* Quick-Launch AI Tool Strip */}
+        {/* Quick-Launch AI & Builder Tool Strip */}
         <section>
           <div className="flex items-center justify-between mb-2.5">
             <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-              Launch Your AI Tools
+              Launch Your AI &amp; Builder Tools
             </h2>
             {!isDocked && (
               <span className="text-[11px] text-slate-600 dark:text-slate-400">
@@ -317,7 +410,7 @@ export const KnowledgeBankView: React.FC<KnowledgeBankViewProps> = ({
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3">
               {launchableTools.map((tool) => {
                 const isLast = lastLaunchedTool === tool.id;
                 return (
@@ -373,8 +466,8 @@ export const KnowledgeBankView: React.FC<KnowledgeBankViewProps> = ({
                     valColor: 'text-indigo-800 dark:text-indigo-300',
                   },
                   {
-                    label: 'Pinned Favorites',
-                    value: stats.favCount,
+                    label: 'Project Folders',
+                    value: folders.length,
                     card: 'bg-[#f0ede5] border-[#d6ccb6] dark:bg-[#262e40] dark:border-[#3a4661]',
                     labelColor: 'text-slate-700 dark:text-slate-300',
                     valColor: 'text-amber-800 dark:text-amber-300',
@@ -406,6 +499,135 @@ export const KnowledgeBankView: React.FC<KnowledgeBankViewProps> = ({
                 ))}
               </div>
             )}
+
+            {/* Project Folders Bar */}
+            <div className="p-3 rounded-2xl bg-[#eef2f7] dark:bg-[#262e40] border border-[#c5d0e0] dark:border-[#3a4661] shadow-xs space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                  <Folder className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
+                  Project Folders
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setAddingFolder((v) => !v)}
+                  className="px-2.5 py-1 rounded-lg bg-[#e2e8f1] dark:bg-[#1c2230] hover:bg-indigo-100 dark:hover:bg-indigo-500/20 border border-[#bfcadb] dark:border-[#38445e] text-[11px] font-semibold text-indigo-800 dark:text-indigo-300 flex items-center gap-1 transition cursor-pointer"
+                >
+                  <FolderPlus className="h-3.5 w-3.5" />
+                  New Folder
+                </button>
+              </div>
+
+              {addingFolder && (
+                <form
+                  onSubmit={handleSubmitFolder}
+                  className="p-2.5 rounded-xl bg-[#e2e8f1] dark:bg-[#1c2230] border border-[#bfcadb] dark:border-[#38445e] flex flex-wrap items-center gap-2"
+                >
+                  <input
+                    type="text"
+                    autoFocus
+                    required
+                    value={newFolderName}
+                    onChange={(e) => setNewFolderName(e.target.value)}
+                    placeholder="Folder name (e.g., YouTube Scripts, Apps Script, Personal Apps)"
+                    className="flex-1 min-w-[180px] px-2.5 py-1.5 text-xs rounded-lg bg-[#f0f3f8] dark:bg-[#262e40] border border-[#bfcadb] dark:border-[#3c4863] text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:border-indigo-500"
+                  />
+                  <div className="flex items-center gap-1">
+                    {FOLDER_COLOR_OPTIONS.map((c) => (
+                      <button
+                        key={c}
+                        type="button"
+                        onClick={() => setNewFolderColor(c)}
+                        title={c}
+                        className={`h-5 w-5 rounded-full ${FOLDER_COLORS[c].dot} transition cursor-pointer ${
+                          newFolderColor === c
+                            ? 'ring-2 ring-offset-2 ring-slate-700 dark:ring-white dark:ring-offset-[#1c2230] scale-110'
+                            : 'opacity-70 hover:opacity-100'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="submit"
+                      disabled={creatingFolder}
+                      className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white cursor-pointer"
+                    >
+                      {creatingFolder ? 'Adding…' : 'Create'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setAddingFolder(false)}
+                      className="p-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </form>
+              )}
+
+              <div className="flex items-center gap-1.5 flex-wrap">
+                <button
+                  type="button"
+                  onClick={() => onSelectFolder('ALL')}
+                  className={`px-2.5 py-1 rounded-xl text-xs font-medium border flex items-center gap-1.5 transition cursor-pointer ${
+                    selectedFolder === 'ALL'
+                      ? 'bg-indigo-200/80 dark:bg-indigo-500/25 border-indigo-400 dark:border-indigo-400/50 text-indigo-900 dark:text-indigo-200'
+                      : 'bg-[#e2e8f1] dark:bg-[#1c2230] border-[#c4cfdf] dark:border-[#38445e] text-slate-700 dark:text-slate-300 hover:border-indigo-400'
+                  }`}
+                >
+                  <span>All Prompts</span>
+                  <span className="text-[10px] opacity-75 font-mono">{prompts.length}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => onSelectFolder('UNFILED')}
+                  className={`px-2.5 py-1 rounded-xl text-xs font-medium border flex items-center gap-1.5 transition cursor-pointer ${
+                    selectedFolder === 'UNFILED'
+                      ? 'bg-slate-300/80 dark:bg-slate-500/30 border-slate-500 dark:border-slate-400/50 text-slate-900 dark:text-slate-100'
+                      : 'bg-[#e2e8f1] dark:bg-[#1c2230] border-[#c4cfdf] dark:border-[#38445e] text-slate-700 dark:text-slate-300 hover:border-indigo-400'
+                  }`}
+                >
+                  <span>Unfiled</span>
+                  <span className="text-[10px] opacity-75 font-mono">{folderCounts.unfiled}</span>
+                </button>
+
+                {folders.map((folder) => {
+                  const style = FOLDER_COLORS[folder.color] ?? FOLDER_COLORS.indigo;
+                  const active = selectedFolder === folder.id;
+                  const count = folderCounts.counts.get(folder.id) ?? 0;
+
+                  return (
+                    <div
+                      key={folder.id}
+                      className={`group flex items-center rounded-xl border transition ${
+                        active
+                          ? `${style.activeBg} ${style.activeBorder} ${style.activeText}`
+                          : 'bg-[#e2e8f1] dark:bg-[#1c2230] border-[#c4cfdf] dark:border-[#38445e] text-slate-700 dark:text-slate-300 hover:border-indigo-400'
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => onSelectFolder(folder.id)}
+                        className="px-2.5 py-1 text-xs font-medium flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <span className={`h-2 w-2 rounded-full ${style.dot}`} />
+                        <span>{folder.name}</span>
+                        <span className="text-[10px] opacity-75 font-mono">{count}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onDeleteFolder(folder)}
+                        title={`Delete folder "${folder.name}" (prompts stay safe as Unfiled)`}
+                        className="pr-2 pl-0.5 py-1 opacity-40 hover:opacity-100 hover:text-rose-600 dark:hover:text-rose-400 transition cursor-pointer"
+                      >
+                        <X className="h-3 w-3" />
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
 
             {/* Search & Filter Bar */}
             <div
@@ -508,7 +730,7 @@ export const KnowledgeBankView: React.FC<KnowledgeBankViewProps> = ({
                 <p className="text-xs text-slate-600 dark:text-slate-300 max-w-md mx-auto">
                   {prompts.length === 0
                     ? 'Save your first prompt here — or press Ctrl+Shift+K anytime while working in Chrome or Antigravity.'
-                    : 'Try clearing your search or selecting "All AIs".'}
+                    : 'Try switching to "All Prompts" or clearing your search.'}
                 </p>
                 {prompts.length === 0 && (
                   <button
@@ -532,6 +754,10 @@ export const KnowledgeBankView: React.FC<KnowledgeBankViewProps> = ({
                 {filteredPrompts.map((prompt) => {
                   const badge = AI_TOOL_BADGES[prompt.ai_tool] ?? AI_TOOL_BADGES.all;
                   const vars = extractVariables(prompt.prompt_text);
+                  const folder = prompt.folder_id ? folderMap.get(prompt.folder_id) : undefined;
+                  const folderStyle = folder
+                    ? FOLDER_COLORS[folder.color] ?? FOLDER_COLORS.indigo
+                    : null;
 
                   return (
                     <article
@@ -551,6 +777,16 @@ export const KnowledgeBankView: React.FC<KnowledgeBankViewProps> = ({
                               >
                                 {badge.label}
                               </span>
+                              {folder && folderStyle && (
+                                <button
+                                  type="button"
+                                  onClick={() => onSelectFolder(folder.id)}
+                                  className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-[#dfe6f1] dark:bg-[#323d54] text-slate-800 dark:text-slate-200 flex items-center gap-1 hover:underline cursor-pointer"
+                                >
+                                  <span className={`h-1.5 w-1.5 rounded-full ${folderStyle.dot}`} />
+                                  {folder.name}
+                                </button>
+                              )}
                               <span className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-[#dfe6f1] dark:bg-[#323d54] text-slate-700 dark:text-slate-200">
                                 {prompt.category}
                               </span>

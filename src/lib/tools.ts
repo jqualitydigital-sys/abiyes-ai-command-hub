@@ -1,4 +1,4 @@
-import type { AiToolTag, ToolId, WebToolId } from '../types';
+import type { AiToolTag, FolderColor, ToolId, WebToolId } from '../types';
 
 export interface ToolMeta {
   id: ToolId;
@@ -182,6 +182,36 @@ export const WORKSPACE_TOOLS: ToolMeta[] = [
     topBarColor: 'bg-violet-500',
   },
   {
+    id: 'github',
+    name: 'GitHub',
+    shortName: 'GitHub',
+    description: 'Repositories, Actions & Pages hosting',
+    url: 'https://github.com/',
+    kind: 'web',
+    shortcut: 'Alt+H',
+    accentBg: 'bg-slate-300/75 dark:bg-slate-500/25',
+    accentText: 'text-slate-900 dark:text-slate-200',
+    accentBorder: 'border-slate-400/70 dark:border-slate-400/40',
+    dotColor: 'bg-slate-700 dark:bg-slate-300',
+    cardLightBg: 'bg-[#e7ebf1] border-[#bcc6d6] hover:bg-[#eff2f7] hover:border-slate-500',
+    topBarColor: 'bg-slate-600 dark:bg-slate-400',
+  },
+  {
+    id: 'supabase',
+    name: 'Supabase',
+    shortName: 'Supa',
+    description: 'Postgres database, Auth & RLS dashboard',
+    url: 'https://supabase.com/dashboard',
+    kind: 'web',
+    shortcut: 'Alt+S',
+    accentBg: 'bg-green-200/75 dark:bg-green-500/20',
+    accentText: 'text-green-900 dark:text-green-200',
+    accentBorder: 'border-green-400/70 dark:border-green-400/40',
+    dotColor: 'bg-green-600 dark:bg-green-400',
+    cardLightBg: 'bg-[#e6f1e9] border-[#b7d6c0] hover:bg-[#edf6ef] hover:border-green-600',
+    topBarColor: 'bg-green-600',
+  },
+  {
     id: 'antigravity',
     name: 'Antigravity',
     shortName: 'AGY',
@@ -208,6 +238,8 @@ export const WEB_TOOL_IDS: WebToolId[] = [
   'youtube',
   'appsscript',
   'aistudio',
+  'github',
+  'supabase',
 ];
 
 export function isWebTool(id: ToolId): id is WebToolId {
@@ -295,12 +327,80 @@ export const AI_TOOL_BADGES: Record<
     border: 'border-violet-300 dark:border-violet-400/35',
     bar: 'bg-violet-500',
   },
+  github: {
+    label: 'GitHub',
+    bg: 'bg-slate-300/75 dark:bg-slate-500/25',
+    text: 'text-slate-900 dark:text-slate-200',
+    border: 'border-slate-400/70 dark:border-slate-400/35',
+    bar: 'bg-slate-600 dark:bg-slate-400',
+  },
+  supabase: {
+    label: 'Supabase',
+    bg: 'bg-green-200/75 dark:bg-green-500/20',
+    text: 'text-green-900 dark:text-green-200',
+    border: 'border-green-400/70 dark:border-green-400/35',
+    bar: 'bg-green-600',
+  },
   antigravity: {
     label: 'Antigravity',
     bg: 'bg-fuchsia-200/70 dark:bg-fuchsia-500/20',
     text: 'text-fuchsia-900 dark:text-fuchsia-200',
     border: 'border-fuchsia-300 dark:border-fuchsia-400/35',
     bar: 'bg-fuchsia-500',
+  },
+};
+
+export const FOLDER_COLORS: Record<
+  FolderColor,
+  { dot: string; activeBg: string; activeText: string; activeBorder: string }
+> = {
+  indigo: {
+    dot: 'bg-indigo-500',
+    activeBg: 'bg-indigo-200/80 dark:bg-indigo-500/25',
+    activeText: 'text-indigo-900 dark:text-indigo-200',
+    activeBorder: 'border-indigo-400 dark:border-indigo-400/50',
+  },
+  emerald: {
+    dot: 'bg-emerald-500',
+    activeBg: 'bg-emerald-200/80 dark:bg-emerald-500/25',
+    activeText: 'text-emerald-900 dark:text-emerald-200',
+    activeBorder: 'border-emerald-400 dark:border-emerald-400/50',
+  },
+  amber: {
+    dot: 'bg-amber-500',
+    activeBg: 'bg-amber-200/80 dark:bg-amber-500/25',
+    activeText: 'text-amber-900 dark:text-amber-200',
+    activeBorder: 'border-amber-400 dark:border-amber-400/50',
+  },
+  rose: {
+    dot: 'bg-rose-500',
+    activeBg: 'bg-rose-200/80 dark:bg-rose-500/25',
+    activeText: 'text-rose-900 dark:text-rose-200',
+    activeBorder: 'border-rose-400 dark:border-rose-400/50',
+  },
+  sky: {
+    dot: 'bg-sky-500',
+    activeBg: 'bg-sky-200/80 dark:bg-sky-500/25',
+    activeText: 'text-sky-900 dark:text-sky-200',
+    activeBorder: 'border-sky-400 dark:border-sky-400/50',
+  },
+  violet: {
+    dot: 'bg-violet-500',
+    activeBg: 'bg-violet-200/80 dark:bg-violet-500/25',
+    activeText: 'text-violet-900 dark:text-violet-200',
+    activeBorder: 'border-violet-400 dark:border-violet-400/50',
+  },
+  teal: {
+    dot: 'bg-teal-500',
+    activeBg: 'bg-teal-200/80 dark:bg-teal-500/25',
+    activeText: 'text-teal-900 dark:text-teal-200',
+    activeBorder: 'border-teal-400 dark:border-teal-400/50',
+  },
+  orange: {
+    dot: 'bg-orange-500',
+    activeBg: 'bg-orange-200/80 dark:bg-orange-500/25',
+    activeText: 'text-orange-900 dark:text-orange-200',
+    activeBorder: 'border-orange-400 dark:border-orange-400/50',
   },
 };
 

@@ -11,6 +11,8 @@ import {
   Youtube,
   FileCode2,
   FlaskConical,
+  GitBranch,
+  Database,
   Rocket,
   Plus,
   Settings,
@@ -19,6 +21,7 @@ import {
   PanelRight,
   Maximize2,
   Pin,
+  NotebookPen,
 } from 'lucide-react';
 import { WORKSPACE_TOOLS } from '../lib/tools';
 import type { DockMode, ThemeMode, ToolId } from '../types';
@@ -28,10 +31,12 @@ interface SidebarProps {
   theme: ThemeMode;
   dockMode: DockMode;
   alwaysOnTop: boolean;
+  scratchpadOpen: boolean;
   isElectron: boolean;
   onToggleTheme: () => void;
   onToggleDock: () => void;
   onTogglePin: () => void;
+  onToggleScratchpad: () => void;
   onSelectTool: (id: ToolId) => void;
   onQuickAdd: () => void;
   onOpenSettings: () => void;
@@ -50,6 +55,8 @@ const TOOL_ICONS: Record<ToolId, React.ComponentType<{ className?: string }>> = 
   youtube: Youtube,
   appsscript: FileCode2,
   aistudio: FlaskConical,
+  github: GitBranch,
+  supabase: Database,
   antigravity: Rocket,
 };
 
@@ -58,10 +65,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
   theme,
   dockMode,
   alwaysOnTop,
+  scratchpadOpen,
   isElectron,
   onToggleTheme,
   onToggleDock,
   onTogglePin,
+  onToggleScratchpad,
   onSelectTool,
   onQuickAdd,
   onOpenSettings,
@@ -137,6 +146,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
           className="w-10 h-10 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center shadow-md shadow-indigo-600/20 transition cursor-pointer"
         >
           <Plus className="h-5 w-5" />
+        </button>
+
+        <button
+          type="button"
+          onClick={onToggleScratchpad}
+          title="Toggle Quick Scratchpad (Ctrl+J)"
+          className={`w-10 h-9 rounded-xl flex items-center justify-center transition cursor-pointer ${
+            scratchpadOpen
+              ? 'bg-amber-200/85 dark:bg-amber-500/25 text-amber-900 dark:text-amber-200'
+              : 'text-slate-700 dark:text-slate-300 hover:text-amber-800 dark:hover:text-amber-300 hover:bg-[#dde4f0] dark:hover:bg-[#262f42]'
+          }`}
+        >
+          <NotebookPen className="h-4 w-4" />
         </button>
 
         {isElectron && (
