@@ -51,7 +51,7 @@ export const AuthCard: React.FC<AuthCardProps> = ({ compact = false }) => {
     <div
       className={`w-full ${
         compact ? 'max-w-sm p-4' : 'max-w-md p-7'
-      } rounded-2xl border border-slate-200 dark:border-slate-800/90 bg-white dark:bg-[#121622] shadow-xl dark:shadow-2xl`}
+      } rounded-2xl border border-[#c5d0e0] dark:border-[#3a4661] bg-[#eef2f7] dark:bg-[#262e40] shadow-xl`}
     >
       <div className="flex items-center gap-3 mb-5">
         <div className="h-10 w-10 rounded-xl bg-indigo-50 dark:bg-indigo-500/20 border border-indigo-200 dark:border-indigo-400/30 flex items-center justify-center text-indigo-600 dark:text-indigo-300">
@@ -67,7 +67,7 @@ export const AuthCard: React.FC<AuthCardProps> = ({ compact = false }) => {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-[#0b0d12] border border-slate-200 dark:border-slate-800/80 mb-5">
+      <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#dfe6f1] dark:bg-[#1c2230] border border-[#c4cfdf] dark:border-[#38445e] mb-5">
         <button
           type="button"
           onClick={() => {
@@ -113,7 +113,7 @@ export const AuthCard: React.FC<AuthCardProps> = ({ compact = false }) => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full pl-9 pr-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-[#0b0d12] border border-slate-300 dark:border-slate-700/80 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+              className="w-full pl-9 pr-3 py-2 text-sm rounded-xl bg-[#e3e9f2] dark:bg-[#1c2230] border border-[#bfcadb] dark:border-[#38445e] text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:border-indigo-500"
             />
           </div>
         </div>
@@ -131,7 +131,7 @@ export const AuthCard: React.FC<AuthCardProps> = ({ compact = false }) => {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full pl-9 pr-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-[#0b0d12] border border-slate-300 dark:border-slate-700/80 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+              className="w-full pl-9 pr-3 py-2 text-sm rounded-xl bg-[#e3e9f2] dark:bg-[#1c2230] border border-[#bfcadb] dark:border-[#38445e] text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:border-indigo-500"
             />
           </div>
         </div>

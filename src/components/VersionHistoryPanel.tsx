@@ -97,7 +97,7 @@ export const VersionHistoryPanel: React.FC<VersionHistoryPanelProps> = ({
         {versions.map((v, idx) => (
           <div
             key={v.id}
-            className="rounded-xl bg-slate-50 dark:bg-[#0b0d12] border border-slate-200 dark:border-slate-800/90 p-3.5 space-y-2"
+            className="rounded-xl bg-[#e2e8f1] dark:bg-[#1c2230] border border-[#c4cfdf] dark:border-[#38445e] p-3.5 space-y-2"
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
@@ -146,7 +146,7 @@ export const VersionHistoryPanel: React.FC<VersionHistoryPanelProps> = ({
               </p>
             )}
 
-            <pre className="text-xs text-slate-800 dark:text-slate-200 font-mono whitespace-pre-wrap bg-white dark:bg-[#121622] rounded-lg p-2.5 border border-slate-200 dark:border-slate-800/70 max-h-40 overflow-y-auto">
+            <pre className="text-xs text-slate-800 dark:text-slate-200 font-mono whitespace-pre-wrap bg-[#eef2f7] dark:bg-[#262e40] rounded-lg p-2.5 border border-[#c4cfdf] dark:border-[#38445e] max-h-40 overflow-y-auto">
               {v.prompt_text}
             </pre>
 

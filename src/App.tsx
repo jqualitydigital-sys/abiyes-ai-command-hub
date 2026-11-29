@@ -306,7 +306,7 @@ export default function App() {
   };
 
   return (
-    <div className="w-screen h-screen flex bg-[#f5f7fb] dark:bg-[#0b0d12] text-slate-900 dark:text-slate-100 overflow-hidden transition-colors">
+    <div className="w-screen h-screen flex bg-[#dfe5ee] dark:bg-[#1e2433] text-slate-900 dark:text-slate-100 overflow-hidden transition-colors">
       {/* Persistent Left AI Dock */}
       <Sidebar
         lastLaunchedTool={lastLaunchedTool}
@@ -346,8 +346,8 @@ export default function App() {
 
       {/* Prompt Create/Edit Modal */}
       {editorModal.open && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-2xl max-h-[90vh] rounded-2xl bg-white dark:bg-[#121622] border border-slate-200 dark:border-slate-800 shadow-2xl p-5 flex flex-col">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 dark:bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-2xl max-h-[90vh] rounded-2xl bg-[#eef2f7] dark:bg-[#262e40] border border-[#c5d0e0] dark:border-[#3a4661] shadow-2xl p-5 flex flex-col">
             <PromptEditorForm
               initialPrompt={editorModal.prompt}
               defaultAiTool={editorModal.defaultTool}
@@ -362,8 +362,8 @@ export default function App() {
 
       {/* Template Variable Filler Modal */}
       {templateModalPrompt && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-xl max-h-[88vh] rounded-2xl bg-white dark:bg-[#121622] border border-slate-200 dark:border-slate-800 shadow-2xl p-5 flex flex-col">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 dark:bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-xl max-h-[88vh] rounded-2xl bg-[#eef2f7] dark:bg-[#262e40] border border-[#c5d0e0] dark:border-[#3a4661] shadow-2xl p-5 flex flex-col">
             <TemplateFillPanel
               prompt={templateModalPrompt}
               onCopied={(prompt) => {
@@ -378,8 +378,8 @@ export default function App() {
 
       {/* Version History Modal */}
       {historyModalPrompt && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-2xl max-h-[88vh] rounded-2xl bg-white dark:bg-[#121622] border border-slate-200 dark:border-slate-800 shadow-2xl p-5 flex flex-col">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 dark:bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-2xl max-h-[88vh] rounded-2xl bg-[#eef2f7] dark:bg-[#262e40] border border-[#c5d0e0] dark:border-[#3a4661] shadow-2xl p-5 flex flex-col">
             <VersionHistoryPanel
               prompt={historyModalPrompt}
               onRestore={handleRestoreVersion}
@@ -406,7 +406,7 @@ export default function App() {
 
       {/* Floating Toast */}
       {toast && (
-        <div className="fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-[#181e2e] border border-indigo-500/40 text-xs font-medium text-white dark:text-indigo-100 shadow-2xl max-w-xs">
+        <div className="fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded-xl bg-[#283556] dark:bg-[#2d3852] border border-indigo-400/50 text-xs font-medium text-white shadow-2xl max-w-xs">
           {toast}
         </div>
       )}

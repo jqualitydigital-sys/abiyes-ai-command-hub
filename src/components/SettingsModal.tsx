@@ -90,9 +90,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="w-full max-w-xl max-h-[88vh] rounded-2xl bg-white dark:bg-[#121622] border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800">
+    <div className="fixed inset-0 z-50 bg-slate-900/50 dark:bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="w-full max-w-xl max-h-[88vh] rounded-2xl bg-[#eef2f7] dark:bg-[#262e40] border border-[#c5d0e0] dark:border-[#3a4661] shadow-2xl flex flex-col overflow-hidden">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[#cfd8e6] dark:border-[#36425c]">
           <h2 className="text-base font-semibold text-slate-900 dark:text-white">
             Settings &amp; Workspace Config
           </h2>
@@ -123,7 +123,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 className={`p-3 rounded-xl border flex items-center justify-center gap-2 text-xs font-semibold transition cursor-pointer ${
                   theme === 'light'
                     ? 'bg-indigo-50 border-indigo-400 text-indigo-700 shadow-xs'
-                    : 'bg-slate-50 dark:bg-[#0b0d12] border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    : 'bg-[#e2e8f1] dark:bg-[#1c2230] border-[#c4cfdf] dark:border-[#38445e] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 <Sun className="h-4 w-4 text-amber-500" />
@@ -135,7 +135,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 className={`p-3 rounded-xl border flex items-center justify-center gap-2 text-xs font-semibold transition cursor-pointer ${
                   theme === 'dark'
                     ? 'bg-indigo-500/20 border-indigo-500/50 text-indigo-200 shadow-xs'
-                    : 'bg-slate-50 dark:bg-[#0b0d12] border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    : 'bg-[#e2e8f1] dark:bg-[#1c2230] border-[#c4cfdf] dark:border-[#38445e] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 <Moon className="h-4 w-4 text-indigo-400" />
@@ -150,7 +150,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <Globe className="h-4 w-4 text-sky-500 dark:text-sky-400" />
               Google Chrome Integration
             </div>
-            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#0b0d12] border border-slate-200 dark:border-slate-800 space-y-3">
+            <div className="p-3.5 rounded-xl bg-[#e2e8f1] dark:bg-[#1c2230] border border-[#c4cfdf] dark:border-[#38445e] space-y-3">
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 ChatGPT, Claude, Gemini, Perplexity, Copilot, NotebookLM, Canva, YouTube, and
                 Google Apps Script open directly in your real Google Chrome profile so all logins
@@ -164,7 +164,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   className={`p-2.5 rounded-xl border text-left transition cursor-pointer ${
                     browserConfig.browserMode === 'app'
                       ? 'bg-sky-50 dark:bg-sky-500/15 border-sky-400 dark:border-sky-500/50 text-sky-800 dark:text-sky-200'
-                      : 'bg-white dark:bg-[#121622] border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                      : 'bg-[#eef2f7] dark:bg-[#262e40] border-[#c4cfdf] dark:border-[#38445e] text-slate-600 dark:text-slate-400'
                   }`}
                 >
                   <div className="text-xs font-semibold">Clean App Window</div>
@@ -176,7 +176,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   className={`p-2.5 rounded-xl border text-left transition cursor-pointer ${
                     browserConfig.browserMode === 'tab'
                       ? 'bg-sky-50 dark:bg-sky-500/15 border-sky-400 dark:border-sky-500/50 text-sky-800 dark:text-sky-200'
-                      : 'bg-white dark:bg-[#121622] border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400'
+                      : 'bg-[#eef2f7] dark:bg-[#262e40] border-[#c4cfdf] dark:border-[#38445e] text-slate-600 dark:text-slate-400'
                   }`}
                 >
                   <div className="text-xs font-semibold">Regular Chrome Tab</div>
@@ -206,7 +206,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <ShieldCheck className="h-4 w-4 text-emerald-500 dark:text-emerald-400" />
               Supabase Knowledge Bank Account
             </div>
-            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#0b0d12] border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+            <div className="p-3.5 rounded-xl bg-[#e2e8f1] dark:bg-[#1c2230] border border-[#c4cfdf] dark:border-[#38445e] flex items-center justify-between gap-3">
               <div>
                 <p className="text-sm font-medium text-slate-900 dark:text-white">
                   {user ? user.email : 'Not signed in'}
@@ -236,7 +236,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <Rocket className="h-4 w-4 text-fuchsia-500 dark:text-fuchsia-400" />
               Antigravity Desktop App Launcher
             </div>
-            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#0b0d12] border border-slate-200 dark:border-slate-800 space-y-3">
+            <div className="p-3.5 rounded-xl bg-[#e2e8f1] dark:bg-[#1c2230] border border-[#c4cfdf] dark:border-[#38445e] space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <p className="text-xs font-mono text-slate-700 dark:text-slate-300 truncate">
                   {agyConfig.currentPath || 'Not configured yet'}
@@ -266,7 +266,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                           className={`px-2.5 py-1 rounded-lg text-xs border transition cursor-pointer ${
                             active
                               ? 'bg-fuchsia-50 dark:bg-fuchsia-500/20 border-fuchsia-300 dark:border-fuchsia-500/40 text-fuchsia-700 dark:text-fuchsia-200'
-                              : 'bg-white dark:bg-[#121622] border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                              : 'bg-[#eef2f7] dark:bg-[#262e40] border-[#c4cfdf] dark:border-[#38445e] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                           }`}
                         >
                           {label}
@@ -285,7 +285,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <Keyboard className="h-4 w-4 text-indigo-500 dark:text-indigo-400" />
               Keyboard Shortcuts
             </div>
-            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#0b0d12] border border-slate-200 dark:border-slate-800 grid grid-cols-2 gap-2 text-xs">
+            <div className="p-3.5 rounded-xl bg-[#e2e8f1] dark:bg-[#1c2230] border border-[#c4cfdf] dark:border-[#38445e] grid grid-cols-2 gap-2 text-xs">
               {[
                 ['Ctrl+Shift+K', 'Quick-Save Prompt (Global)'],
                 ['Ctrl+D', 'Toggle Side-by-Side Dock'],

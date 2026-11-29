@@ -17,18 +17,18 @@
   }
 
   html {
-    background-color: #f5f7fb;
-    color: #0f172a;
+    background-color: #dfe5ee;
+    color: #1e293b;
     color-scheme: light;
   }
 
   html.dark {
-    background-color: #0b0d12;
+    background-color: #1e2433;
     color: #f1f5f9;
     color-scheme: dark;
   }
 
-  /* Subtle scrollbars */
+  /* Balanced scrollbars */
   ::-webkit-scrollbar {
     width: 7px;
     height: 7px;
@@ -37,10 +37,10 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(100, 116, 139, 0.28);
+    background: rgba(100, 116, 139, 0.35);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(100, 116, 139, 0.45);
+    background: rgba(100, 116, 139, 0.55);
   }
 }

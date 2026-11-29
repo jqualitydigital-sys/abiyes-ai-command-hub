@@ -67,7 +67,7 @@ export const TemplateFillPanel: React.FC<TemplateFillPanelProps> = ({
               value={values[varName] ?? ''}
               onChange={(e) => setValues((prev) => ({ ...prev, [varName]: e.target.value }))}
               placeholder={`Enter ${varName}...`}
-              className="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-[#0b0d12] border border-slate-300 dark:border-slate-700/80 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-violet-500"
+              className="w-full px-3 py-2 text-sm rounded-xl bg-[#e2e8f1] dark:bg-[#1c2230] border border-[#bfcadb] dark:border-[#38445e] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-violet-500"
             />
           </div>
         ))}
@@ -76,7 +76,7 @@ export const TemplateFillPanel: React.FC<TemplateFillPanelProps> = ({
           <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
             Live Preview
           </label>
-          <pre className="p-3 rounded-xl bg-slate-50 dark:bg-[#0b0d12] border border-slate-200 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-200 font-mono whitespace-pre-wrap leading-relaxed max-h-56 overflow-y-auto">
+          <pre className="p-3 rounded-xl bg-[#e2e8f1] dark:bg-[#1c2230] border border-[#c4cfdf] dark:border-[#38445e] text-xs text-slate-800 dark:text-slate-200 font-mono whitespace-pre-wrap leading-relaxed max-h-56 overflow-y-auto">
             {preview}
           </pre>
         </div>

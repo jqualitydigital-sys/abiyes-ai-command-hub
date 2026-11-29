@@ -316,7 +316,7 @@ function applyDockMode(nextMode) {
 function applyTheme(theme) {
   const normalized = theme === 'light' ? 'light' : 'dark';
   nativeTheme.themeSource = normalized;
-  const bg = normalized === 'light' ? '#f5f7fb' : '#0b0d12';
+  const bg = normalized === 'light' ? '#dfe5ee' : '#1e2433';
   if (mainWindow && !mainWindow.isDestroyed()) {
     mainWindow.setBackgroundColor(bg);
   }
@@ -327,7 +327,7 @@ function createMainWindow() {
   const settings = loadSettings();
   const initialTheme = settings.theme === 'light' ? 'light' : 'dark';
   nativeTheme.themeSource = initialTheme;
-  const initialBg = initialTheme === 'light' ? '#f5f7fb' : '#0b0d12';
+  const initialBg = initialTheme === 'light' ? '#dfe5ee' : '#1e2433';
   const iconPath = path.join(__dirname, '..', 'assets', 'app.ico');
 
   mainWindow = new BrowserWindow({

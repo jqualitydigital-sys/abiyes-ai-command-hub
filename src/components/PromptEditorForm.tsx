@@ -133,7 +133,7 @@ export const PromptEditorForm: React.FC<PromptEditorFormProps> = ({
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="e.g., Executive Summary from Research Notes"
-            className="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-[#0b0d12] border border-slate-300 dark:border-slate-700/80 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+            className="w-full px-3 py-2 text-sm rounded-xl bg-[#e2e8f1] dark:bg-[#1c2230] border border-[#bfcadb] dark:border-[#38445e] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500"
           />
         </div>
 
@@ -154,7 +154,7 @@ export const PromptEditorForm: React.FC<PromptEditorFormProps> = ({
                   className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition cursor-pointer ${
                     active
                       ? `${badge.bg} ${badge.text} ${badge.border}`
-                      : 'bg-slate-50 dark:bg-[#0b0d12] border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                      : 'bg-[#e2e8f1] dark:bg-[#1c2230] border-[#c4cfdf] dark:border-[#38445e] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
                   }`}
                 >
                   {badge.label}
@@ -188,7 +188,7 @@ export const PromptEditorForm: React.FC<PromptEditorFormProps> = ({
             value={promptText}
             onChange={(e) => setPromptText(e.target.value)}
             placeholder="Write or paste your prompt here...&#10;Tip: Use {{topic}} or {{audience}} to turn this into a fillable template."
-            className="w-full px-3 py-2 text-sm font-mono leading-relaxed rounded-xl bg-slate-50 dark:bg-[#0b0d12] border border-slate-300 dark:border-slate-700/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500 resize-y"
+            className="w-full px-3 py-2 text-sm font-mono leading-relaxed rounded-xl bg-[#e2e8f1] dark:bg-[#1c2230] border border-[#bfcadb] dark:border-[#38445e] text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500 resize-y"
           />
           {detectedVars.length > 0 && (
             <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
@@ -219,7 +219,7 @@ export const PromptEditorForm: React.FC<PromptEditorFormProps> = ({
               value={category}
               onChange={(e) => setCategory(e.target.value)}
               placeholder="General"
-              className="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-[#0b0d12] border border-slate-300 dark:border-slate-700/80 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 text-sm rounded-xl bg-[#e2e8f1] dark:bg-[#1c2230] border border-[#bfcadb] dark:border-[#38445e] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500"
             />
             <datalist id="kb-category-suggestions">
               {SUGGESTED_CATEGORIES.map((c) => (
@@ -236,7 +236,7 @@ export const PromptEditorForm: React.FC<PromptEditorFormProps> = ({
               value={tagsRaw}
               onChange={(e) => setTagsRaw(e.target.value)}
               placeholder="copywriting, youtube, weekly"
-              className="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-[#0b0d12] border border-slate-300 dark:border-slate-700/80 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 text-sm rounded-xl bg-[#e2e8f1] dark:bg-[#1c2230] border border-[#bfcadb] dark:border-[#38445e] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500"
             />
           </div>
         </div>
@@ -251,7 +251,7 @@ export const PromptEditorForm: React.FC<PromptEditorFormProps> = ({
             value={outcomeNotes}
             onChange={(e) => setOutcomeNotes(e.target.value)}
             placeholder="What worked well? Which model gave the best result? Paste a key snippet or takeaway..."
-            className="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-[#0b0d12] border border-slate-300 dark:border-slate-700/80 text-slate-900 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500 resize-y"
+            className="w-full px-3 py-2 text-sm rounded-xl bg-[#e2e8f1] dark:bg-[#1c2230] border border-[#bfcadb] dark:border-[#38445e] text-slate-900 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500 resize-y"
           />
         </div>
 
@@ -267,7 +267,7 @@ export const PromptEditorForm: React.FC<PromptEditorFormProps> = ({
               value={changeNote}
               onChange={(e) => setChangeNote(e.target.value)}
               placeholder="e.g., Added tone constraint for tighter output"
-              className="w-full px-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-[#0b0d12] border border-slate-300 dark:border-slate-700/80 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 text-sm rounded-xl bg-[#e2e8f1] dark:bg-[#1c2230] border border-[#bfcadb] dark:border-[#38445e] text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500"
             />
           </div>
         )}
