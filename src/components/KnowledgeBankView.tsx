@@ -85,6 +85,8 @@ const TOOL_FILTERS: AiToolTag[] = [
   'googlevids',
   'googleflow',
   'vercel',
+  'gmail',
+  'yahoomail',
   'antigravity',
 ];
 

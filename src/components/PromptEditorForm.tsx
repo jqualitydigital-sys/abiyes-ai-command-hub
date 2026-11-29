@@ -32,6 +32,8 @@ const TOOL_OPTIONS: AiToolTag[] = [
   'googlevids',
   'googleflow',
   'vercel',
+  'gmail',
+  'yahoomail',
   'antigravity',
 ];
 

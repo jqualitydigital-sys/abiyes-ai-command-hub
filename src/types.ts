@@ -16,7 +16,9 @@ export type WebToolId =
   | 'supabase'
   | 'googlevids'
   | 'googleflow'
-  | 'vercel';
+  | 'vercel'
+  | 'gmail'
+  | 'yahoomail';
 export type ToolId = 'knowledge-bank' | WebToolId | 'antigravity';
 export type AiToolTag = 'all' | WebToolId | 'antigravity';
 

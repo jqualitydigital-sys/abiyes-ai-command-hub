@@ -259,6 +259,16 @@ export default function App() {
           handleSelectTool('vercel');
           return;
         }
+        if (keyLower === 'm') {
+          e.preventDefault();
+          handleSelectTool('gmail');
+          return;
+        }
+        if (keyLower === 'y') {
+          e.preventDefault();
+          handleSelectTool('yahoomail');
+          return;
+        }
         if (e.key === '0' && WORKSPACE_TOOLS[9]) {
           e.preventDefault();
           handleSelectTool(WORKSPACE_TOOLS[9].id);

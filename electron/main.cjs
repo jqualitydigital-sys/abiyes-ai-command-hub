@@ -107,6 +107,18 @@ const WEB_TOOLS = {
     url: 'https://vercel.com/dashboard',
     titlePatterns: ['Vercel'],
   },
+  gmail: {
+    id: 'gmail',
+    name: 'Gmail',
+    url: 'https://mail.google.com/',
+    titlePatterns: ['Gmail'],
+  },
+  yahoomail: {
+    id: 'yahoomail',
+    name: 'Yahoo Mail',
+    url: 'https://mail.yahoo.com/',
+    titlePatterns: ['Yahoo Mail', 'Yahoo'],
+  },
 };
 
 function getSettingsPath() {

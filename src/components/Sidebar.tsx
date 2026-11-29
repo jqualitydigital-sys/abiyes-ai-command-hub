@@ -16,6 +16,8 @@ import {
   Clapperboard,
   Film,
   Triangle,
+  Mail,
+  Inbox,
   Rocket,
   Plus,
   Settings,
@@ -63,6 +65,8 @@ const TOOL_ICONS: Record<ToolId, React.ComponentType<{ className?: string }>> = 
   googlevids: Clapperboard,
   googleflow: Film,
   vercel: Triangle,
+  gmail: Mail,
+  yahoomail: Inbox,
   antigravity: Rocket,
 };
 
