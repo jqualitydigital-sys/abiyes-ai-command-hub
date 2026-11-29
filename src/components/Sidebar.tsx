@@ -10,6 +10,7 @@ import {
   Palette,
   Youtube,
   FileCode2,
+  FlaskConical,
   Rocket,
   Plus,
   Settings,
@@ -48,6 +49,7 @@ const TOOL_ICONS: Record<ToolId, React.ComponentType<{ className?: string }>> = 
   canva: Palette,
   youtube: Youtube,
   appsscript: FileCode2,
+  aistudio: FlaskConical,
   antigravity: Rocket,
 };
 

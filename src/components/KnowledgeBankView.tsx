@@ -60,6 +60,7 @@ const TOOL_FILTERS: AiToolTag[] = [
   'canva',
   'youtube',
   'appsscript',
+  'aistudio',
   'antigravity',
 ];
 

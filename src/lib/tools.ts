@@ -167,6 +167,21 @@ export const WORKSPACE_TOOLS: ToolMeta[] = [
     topBarColor: 'bg-lime-600',
   },
   {
+    id: 'aistudio',
+    name: 'AI Studio',
+    shortName: 'Studio',
+    description: 'Google AI Studio prompt & model lab',
+    url: 'https://aistudio.google.com/',
+    kind: 'web',
+    shortcut: 'Alt+G',
+    accentBg: 'bg-violet-200/70 dark:bg-violet-500/20',
+    accentText: 'text-violet-900 dark:text-violet-200',
+    accentBorder: 'border-violet-300 dark:border-violet-400/40',
+    dotColor: 'bg-violet-600 dark:bg-violet-400',
+    cardLightBg: 'bg-[#edeaf5] border-[#cac0df] hover:bg-[#f4f1fa] hover:border-violet-500',
+    topBarColor: 'bg-violet-500',
+  },
+  {
     id: 'antigravity',
     name: 'Antigravity',
     shortName: 'AGY',
@@ -192,6 +207,7 @@ export const WEB_TOOL_IDS: WebToolId[] = [
   'canva',
   'youtube',
   'appsscript',
+  'aistudio',
 ];
 
 export function isWebTool(id: ToolId): id is WebToolId {
@@ -271,6 +287,13 @@ export const AI_TOOL_BADGES: Record<
     text: 'text-lime-900 dark:text-lime-200',
     border: 'border-lime-300 dark:border-lime-400/35',
     bar: 'bg-lime-600',
+  },
+  aistudio: {
+    label: 'AI Studio',
+    bg: 'bg-violet-200/70 dark:bg-violet-500/20',
+    text: 'text-violet-900 dark:text-violet-200',
+    border: 'border-violet-300 dark:border-violet-400/35',
+    bar: 'bg-violet-500',
   },
   antigravity: {
     label: 'Antigravity',

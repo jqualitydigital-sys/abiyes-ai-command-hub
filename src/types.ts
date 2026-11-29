@@ -10,7 +10,8 @@ export type WebToolId =
   | 'notebooklm'
   | 'canva'
   | 'youtube'
-  | 'appsscript';
+  | 'appsscript'
+  | 'aistudio';
 export type ToolId = 'knowledge-bank' | WebToolId | 'antigravity';
 export type AiToolTag = 'all' | WebToolId | 'antigravity';
 

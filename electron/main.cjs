@@ -71,6 +71,12 @@ const WEB_TOOLS = {
     url: 'https://script.google.com/',
     titlePatterns: ['Apps Script'],
   },
+  aistudio: {
+    id: 'aistudio',
+    name: 'AI Studio',
+    url: 'https://aistudio.google.com/',
+    titlePatterns: ['AI Studio', 'Google AI Studio'],
+  },
 };
 
 function getSettingsPath() {

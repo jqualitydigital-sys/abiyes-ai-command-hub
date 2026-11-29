@@ -1,10 +1,10 @@
 # Abiye's AI Command Hub
 
-An interactive desktop & web command center for daily AI tools (**ChatGPT, Claude, Gemini, Perplexity, Copilot, NotebookLM, Canva, YouTube, Google Apps Script, and Antigravity**) paired with a cloud-synced **Prompt Knowledge Bank** powered by **Supabase**.
+An interactive desktop & web command center for daily AI tools (**ChatGPT, Claude, Gemini, Perplexity, Copilot, NotebookLM, Canva, YouTube, Google Apps Script, Google AI Studio, and Antigravity**) paired with a cloud-synced **Prompt Knowledge Bank** powered by **Supabase**.
 
 ## Features
 
-- **1-Click AI Launcher:** Opens or focuses **ChatGPT, Claude, Gemini, Perplexity, Copilot, NotebookLM, Canva, YouTube, and Google Apps Script** directly in your logged-in Google Chrome profile (zero Google embedded-webview warnings), plus launches/focuses the native **Antigravity** desktop app on Windows.
+- **1-Click AI Launcher:** Opens or focuses **ChatGPT, Claude, Gemini, Perplexity, Copilot, NotebookLM, Canva, YouTube, Google Apps Script, and Google AI Studio** directly in your logged-in Google Chrome profile (zero Google embedded-webview warnings), plus launches/focuses the native **Antigravity** desktop app on Windows.
 - **Side-by-Side Dock Mode (`Ctrl+D`):** Snaps the Knowledge Bank neatly beside your Chrome AI window with an optional Always-on-Top pin.
 - **Supabase Prompt Knowledge Bank:**
   - Email & password authentication with Postgres Row Level Security (RLS) so each user only sees their own prompts.

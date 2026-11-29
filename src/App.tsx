@@ -216,6 +216,11 @@ export default function App() {
           handleSelectTool('antigravity');
           return;
         }
+        if (keyLower === 'g') {
+          e.preventDefault();
+          handleSelectTool('aistudio');
+          return;
+        }
         if (e.key === '0' && WORKSPACE_TOOLS[9]) {
           e.preventDefault();
           handleSelectTool(WORKSPACE_TOOLS[9].id);

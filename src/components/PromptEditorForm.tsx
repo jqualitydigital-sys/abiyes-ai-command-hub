@@ -24,6 +24,7 @@ const TOOL_OPTIONS: AiToolTag[] = [
   'canva',
   'youtube',
   'appsscript',
+  'aistudio',
   'antigravity',
 ];
 
