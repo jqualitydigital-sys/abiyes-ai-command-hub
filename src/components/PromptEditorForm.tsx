@@ -35,6 +35,7 @@ const TOOL_OPTIONS: AiToolTag[] = [
   'gmail',
   'yahoomail',
   'colab',
+  'googledrive',
   'antigravity',
 ];
 

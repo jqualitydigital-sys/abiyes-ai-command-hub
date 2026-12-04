@@ -88,6 +88,7 @@ const TOOL_FILTERS: AiToolTag[] = [
   'gmail',
   'yahoomail',
   'colab',
+  'googledrive',
   'antigravity',
 ];
 

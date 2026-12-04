@@ -125,6 +125,12 @@ const WEB_TOOLS = {
     url: 'https://colab.research.google.com/',
     titlePatterns: ['Colab', 'Colaboratory'],
   },
+  googledrive: {
+    id: 'googledrive',
+    name: 'Google Drive',
+    url: 'https://drive.google.com/',
+    titlePatterns: ['Google Drive', 'My Drive'],
+  },
 };
 
 function getSettingsPath() {

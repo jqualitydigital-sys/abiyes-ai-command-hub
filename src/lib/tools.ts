@@ -302,6 +302,21 @@ export const WORKSPACE_TOOLS: ToolMeta[] = [
     topBarColor: 'bg-yellow-500',
   },
   {
+    id: 'googledrive',
+    name: 'Google Drive',
+    shortName: 'Drive',
+    description: 'Cloud files, Docs, Sheets & workspace storage',
+    url: 'https://drive.google.com/',
+    kind: 'web',
+    shortcut: 'Alt+D',
+    accentBg: 'bg-indigo-200/75 dark:bg-indigo-500/20',
+    accentText: 'text-indigo-900 dark:text-indigo-200',
+    accentBorder: 'border-indigo-300 dark:border-indigo-400/40',
+    dotColor: 'bg-indigo-600 dark:bg-indigo-400',
+    cardLightBg: 'bg-[#ebeef7] border-[#c2cbe3] hover:bg-[#f2f4fa] hover:border-indigo-500',
+    topBarColor: 'bg-indigo-500',
+  },
+  {
     id: 'antigravity',
     name: 'Antigravity',
     shortName: 'AGY',
@@ -336,6 +351,7 @@ export const WEB_TOOL_IDS: WebToolId[] = [
   'gmail',
   'yahoomail',
   'colab',
+  'googledrive',
 ];
 
 export function isWebTool(id: ToolId): id is WebToolId {
@@ -478,6 +494,13 @@ export const AI_TOOL_BADGES: Record<
     text: 'text-yellow-950 dark:text-yellow-200',
     border: 'border-yellow-400/80 dark:border-yellow-400/35',
     bar: 'bg-yellow-500',
+  },
+  googledrive: {
+    label: 'Google Drive',
+    bg: 'bg-indigo-200/75 dark:bg-indigo-500/20',
+    text: 'text-indigo-900 dark:text-indigo-200',
+    border: 'border-indigo-300 dark:border-indigo-400/35',
+    bar: 'bg-indigo-500',
   },
   antigravity: {
     label: 'Antigravity',

@@ -19,6 +19,7 @@ import {
   Mail,
   Inbox,
   TerminalSquare,
+  HardDrive,
   Rocket,
   Plus,
   Settings,
@@ -69,6 +70,7 @@ const TOOL_ICONS: Record<ToolId, React.ComponentType<{ className?: string }>> = 
   gmail: Mail,
   yahoomail: Inbox,
   colab: TerminalSquare,
+  googledrive: HardDrive,
   antigravity: Rocket,
 };
 

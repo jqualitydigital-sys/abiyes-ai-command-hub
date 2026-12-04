@@ -274,6 +274,11 @@ export default function App() {
           handleSelectTool('colab');
           return;
         }
+        if (keyLower === 'd') {
+          e.preventDefault();
+          handleSelectTool('googledrive');
+          return;
+        }
         if (e.key === '0' && WORKSPACE_TOOLS[9]) {
           e.preventDefault();
           handleSelectTool(WORKSPACE_TOOLS[9].id);

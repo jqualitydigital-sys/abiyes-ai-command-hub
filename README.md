@@ -1,10 +1,10 @@
 # Abiye's AI Command Hub
 
-An interactive desktop & web command center for daily AI, mail & builder tools (**ChatGPT, Claude, Gemini, Perplexity, Copilot, NotebookLM, Canva, YouTube, Google Apps Script, Google AI Studio, GitHub, Supabase, Google Vids, Google Flow, Vercel, Gmail, Yahoo Mail, Google Colab, and Antigravity**) paired with a cloud-synced **Prompt Knowledge Bank**, **Project Folders**, and **Quick Scratchpad** powered by **Supabase**.
+An interactive desktop & web command center for daily AI, mail & builder tools (**ChatGPT, Claude, Gemini, Perplexity, Copilot, NotebookLM, Canva, YouTube, Google Apps Script, Google AI Studio, GitHub, Supabase, Google Vids, Google Flow, Vercel, Gmail, Yahoo Mail, Google Colab, Google Drive, and Antigravity**) paired with a cloud-synced **Prompt Knowledge Bank**, **Project Folders**, and **Quick Scratchpad** powered by **Supabase**.
 
 ## Features
 
-- **1-Click AI, Mail & Builder Launcher:** Opens or focuses **ChatGPT, Claude, Gemini, Perplexity, Copilot, NotebookLM, Canva, YouTube, Google Apps Script, Google AI Studio, GitHub, Supabase, Google Vids, Google Flow, Vercel, Gmail, Yahoo Mail, and Google Colab** directly in your logged-in Google Chrome profile (zero Google embedded-webview warnings), plus launches/focuses the native **Antigravity** desktop app on Windows.
+- **1-Click AI, Mail & Builder Launcher:** Opens or focuses **ChatGPT, Claude, Gemini, Perplexity, Copilot, NotebookLM, Canva, YouTube, Google Apps Script, Google AI Studio, GitHub, Supabase, Google Vids, Google Flow, Vercel, Gmail, Yahoo Mail, Google Colab, and Google Drive** directly in your logged-in Google Chrome profile (zero Google embedded-webview warnings), plus launches/focuses the native **Antigravity** desktop app on Windows.
 - **Side-by-Side Dock Mode (`Ctrl+D`):** Snaps the Knowledge Bank neatly beside your Chrome AI window with an optional Always-on-Top pin.
 - **Project Folders & Quick Scratchpad (`Ctrl+J`):** Organize prompts into color-coded project folders and use an auto-synced cloud scratchpad to draft ideas and promote them straight into your Knowledge Bank.
 - **Supabase Prompt Knowledge Bank:**
