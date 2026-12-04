@@ -269,6 +269,11 @@ export default function App() {
           handleSelectTool('yahoomail');
           return;
         }
+        if (keyLower === 'c') {
+          e.preventDefault();
+          handleSelectTool('colab');
+          return;
+        }
         if (e.key === '0' && WORKSPACE_TOOLS[9]) {
           e.preventDefault();
           handleSelectTool(WORKSPACE_TOOLS[9].id);

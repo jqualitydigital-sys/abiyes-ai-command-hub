@@ -287,6 +287,21 @@ export const WORKSPACE_TOOLS: ToolMeta[] = [
     topBarColor: 'bg-purple-600',
   },
   {
+    id: 'colab',
+    name: 'Google Colab',
+    shortName: 'Colab',
+    description: 'Hosted Python & ML notebooks with GPU',
+    url: 'https://colab.research.google.com/',
+    kind: 'web',
+    shortcut: 'Alt+C',
+    accentBg: 'bg-yellow-200/80 dark:bg-yellow-500/20',
+    accentText: 'text-yellow-950 dark:text-yellow-200',
+    accentBorder: 'border-yellow-400/80 dark:border-yellow-400/40',
+    dotColor: 'bg-yellow-600 dark:bg-yellow-400',
+    cardLightBg: 'bg-[#f4f1e4] border-[#dcd3b0] hover:bg-[#f9f6ec] hover:border-yellow-600',
+    topBarColor: 'bg-yellow-500',
+  },
+  {
     id: 'antigravity',
     name: 'Antigravity',
     shortName: 'AGY',
@@ -320,6 +335,7 @@ export const WEB_TOOL_IDS: WebToolId[] = [
   'vercel',
   'gmail',
   'yahoomail',
+  'colab',
 ];
 
 export function isWebTool(id: ToolId): id is WebToolId {
@@ -455,6 +471,13 @@ export const AI_TOOL_BADGES: Record<
     text: 'text-purple-950 dark:text-purple-200',
     border: 'border-purple-400/70 dark:border-purple-400/35',
     bar: 'bg-purple-600',
+  },
+  colab: {
+    label: 'Google Colab',
+    bg: 'bg-yellow-200/80 dark:bg-yellow-500/20',
+    text: 'text-yellow-950 dark:text-yellow-200',
+    border: 'border-yellow-400/80 dark:border-yellow-400/35',
+    bar: 'bg-yellow-500',
   },
   antigravity: {
     label: 'Antigravity',

@@ -34,6 +34,7 @@ const TOOL_OPTIONS: AiToolTag[] = [
   'vercel',
   'gmail',
   'yahoomail',
+  'colab',
   'antigravity',
 ];
 

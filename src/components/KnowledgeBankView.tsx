@@ -87,6 +87,7 @@ const TOOL_FILTERS: AiToolTag[] = [
   'vercel',
   'gmail',
   'yahoomail',
+  'colab',
   'antigravity',
 ];
 

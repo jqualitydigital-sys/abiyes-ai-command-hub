@@ -18,6 +18,7 @@ import {
   Triangle,
   Mail,
   Inbox,
+  TerminalSquare,
   Rocket,
   Plus,
   Settings,
@@ -67,6 +68,7 @@ const TOOL_ICONS: Record<ToolId, React.ComponentType<{ className?: string }>> = 
   vercel: Triangle,
   gmail: Mail,
   yahoomail: Inbox,
+  colab: TerminalSquare,
   antigravity: Rocket,
 };
 

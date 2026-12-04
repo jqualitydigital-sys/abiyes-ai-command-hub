@@ -18,7 +18,8 @@ export type WebToolId =
   | 'googleflow'
   | 'vercel'
   | 'gmail'
-  | 'yahoomail';
+  | 'yahoomail'
+  | 'colab';
 export type ToolId = 'knowledge-bank' | WebToolId | 'antigravity';
 export type AiToolTag = 'all' | WebToolId | 'antigravity';
 

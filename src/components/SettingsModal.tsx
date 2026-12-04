@@ -154,8 +154,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 ChatGPT, Claude, Gemini, Perplexity, Copilot, NotebookLM, Canva, YouTube, Google
                 Apps Script, Google AI Studio, GitHub, Supabase, Google Vids, Google Flow, Vercel,
-                Gmail, and Yahoo Mail open directly in your real Google Chrome profile so all logins
-                stay active with zero Google security warnings.
+                Gmail, Yahoo Mail, and Google Colab open directly in your real Google Chrome
+                profile so all logins stay active with zero Google security warnings.
               </p>
 
               <div className="grid grid-cols-2 gap-2">
@@ -309,6 +309,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 ['Alt+E', 'Launch / Focus Vercel'],
                 ['Alt+M', 'Launch / Focus Gmail'],
                 ['Alt+Y', 'Launch / Focus Yahoo Mail'],
+                ['Alt+C', 'Launch / Focus Google Colab'],
                 ['Alt+A', 'Focus / Launch Antigravity'],
               ].map(([keys, desc]) => (
                 <div key={keys} className="flex items-center justify-between gap-2 py-0.5">

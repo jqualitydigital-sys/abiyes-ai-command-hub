@@ -119,6 +119,12 @@ const WEB_TOOLS = {
     url: 'https://mail.yahoo.com/',
     titlePatterns: ['Yahoo Mail', 'Yahoo'],
   },
+  colab: {
+    id: 'colab',
+    name: 'Google Colab',
+    url: 'https://colab.research.google.com/',
+    titlePatterns: ['Colab', 'Colaboratory'],
+  },
 };
 
 function getSettingsPath() {
